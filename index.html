@@ -174,6 +174,7 @@ h2{font-size:clamp(34px,4.4vw,52px)}
 .chips a:hover{border-color:var(--cu);color:var(--ink)}
 .cols{columns:3 300px;column-gap:clamp(32px,5vw,72px)}
 .cat{break-inside:avoid;margin:0 0 44px;padding-top:18px;border-top:1px solid var(--cu)}
+.cat-vid{margin:0 0 18px;overflow:hidden;aspect-ratio:3/4;max-width:360px}.cat-vid video{width:100%;height:100%;object-fit:cover;display:block}
 .cat h3{font:400 13px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cu);margin-bottom:16px;display:flex;justify-content:space-between;gap:12px}
 .cat h3 small{white-space:nowrap;font-size:11.5px;letter-spacing:.12em;color:var(--mute)}
 .cat ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
@@ -235,7 +236,7 @@ h2{font-size:clamp(34px,4.4vw,52px)}
         <li>Campari Spritz<b>37</b><em data-en="Campari, prosecco, orange, sparkling water">Campari, prosecco, portocală, apă minerală</em></li>
         <li>Mimosa<b>35</b><em data-en="prosecco, orange juice">prosecco, suc de portocale</em></li>
       </ul></section>
-      <section class="cat" id="m-focaccia"><h3><span>Focaccia</span><small>200 g</small></h3><ul>
+      <section class="cat" id="m-focaccia"><h3><span>Focaccia</span><small>200 g</small></h3><figure class="cat-vid"><video class="food-loop" src="img/focaccia.mp4" poster="img/focaccia.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Focaccia cu mortadella și curcan, pe tocător" data-en-aria="Mortadella and turkey focaccia on a board"></video></figure><ul>
         <li>Frescoloco<b>34</b><em data-en="truffle cream cheese, porchetta, tomato, rocket, olive oil">cremă de brânză cu trufe, porchetta, roșie, rucola, ulei de măsline</em></li>
         <li>Spaziale<b>34</b><em data-en="cream cheese, pesto, prosciutto cotto, tomato, rocket, olive oil">cremă de brânză, pesto, prosciutto cotto, roșie, rucola, ulei de măsline</em></li>
         <li>Inzaghi<b>34</b><em data-en="prosciutto crudo, Milano salami, pecorino, tomato, rocket, olive oil">prosciutto crudo, salam Milano, pecorino, roșie, rucola, ulei de măsline</em></li>
@@ -391,6 +392,6 @@ const top=document.getElementById('top'),onScroll=()=>top.classList.toggle('on',
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
-<script>(function(){var v=document.querySelector(".bar-loop");if(!v)return;try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}}catch(e){}})();</script>
+<script>(function(){document.querySelectorAll(".bar-loop,.food-loop").forEach(function(v){try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}}catch(e){}});})();</script>
 </body>
 </html>
